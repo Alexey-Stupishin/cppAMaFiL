@@ -230,7 +230,8 @@ uint32_t LQPSupervisor::proceedLine(uint32_t queueID, LQPLineResult *line, int _
         bool mark_passed = ((line->status & Status::Closed) && (cond & Conditions::PassClosed)) || (!(line->status & Status::Closed) && (cond & Conditions::PassOpen));
         for (int k = line->start; k <= line->end; k++)
             proceedVox(line->indices[k], line, mark_passed);
-        voxelStatus[queueID] |= Status::BaseVoxel;
+        if (voxelStatus)
+            voxelStatus[queueID] |= Status::BaseVoxel;
 
         nPassed++;
         if (coords)

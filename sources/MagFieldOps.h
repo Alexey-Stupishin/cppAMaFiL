@@ -49,14 +49,14 @@ __declspec(dllexport) uint32_t mfoGetLines(int *N,
     uint32_t _cond = 0x3, double chromoLevel = 0,
     double  *_seeds = nullptr, int _Nseeds = 0, double relSeedsBound = 0,
     int nProc = 0,
-    double step = 1.0, double tolerance = 1e-3, double absBoundAchieve = 1e-3, double relBoundAchieve = 0,
-    int _n_loop_control = 0, double loop_abs_err = 1.5e-1,
+    double step = 1.0, double tolerance = 1e-4, double absBoundAchieve = 1e-3, double relBoundAchieve = 0,
+    int _n_loop_control = 200, double loop_abs_err = 1.5,
     int *_nLines = nullptr, int *_nPassed = nullptr,
     int *_voxelStatus = nullptr, double *_physLength = nullptr, double *physLengthToStart = nullptr, double *_avField = nullptr,
     int *_linesLength = nullptr, int *_codes = nullptr,
     int *_startIdx = nullptr, int *_endIdx = nullptr, int *_apexIdx = nullptr,
     uint64_t _maxCoordLength = 0, uint64_t *_totalLength = nullptr, double *_coords = nullptr, uint64_t *_linesStart = nullptr, int *_linesIndex = nullptr, int *seedIdx = nullptr, double *times = nullptr);
-
+    
 __declspec(dllexport) uint32_t mfoGetLinesP(int *N,
     double *Bx, double *By, double *Bz,
     double *seeds, int Nseeds,

@@ -34,5 +34,6 @@
 * 22 September 2026 (v 4.6.26.622, rev. 81)
 	* Lines indexes internal sorting
 	* Bug fixing, polishing
-* 21 October 2026 (v 4.6.26.1021, rev. 82) - bug fixing
-* 27 November 2026 (v 4.6.26.1127, rev. 85) - Add length to line start
+* 21 October 2026 (v 4.7.26.1021, rev. 82) - bug fixing
+* 27 November 2026 (v 4.7.26.1127, rev. 85) - Add length to line start
+* 03 December 2026 (v 4.7.26.1203, rev. 86) - bug fixing
