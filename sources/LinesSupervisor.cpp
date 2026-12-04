@@ -228,8 +228,17 @@ uint32_t LQPSupervisor::proceedLine(uint32_t queueID, LQPLineResult *line, int _
     if (line->useful)
     {
         bool mark_passed = ((line->status & Status::Closed) && (cond & Conditions::PassClosed)) || (!(line->status & Status::Closed) && (cond & Conditions::PassOpen));
-        for (int k = line->start; k <= line->end; k++)
-            proceedVox(line->indices[k], line, mark_passed);
+        // reduce_passed == 0 does not claim neighboring voxels, so the line is
+        // recorded only on its seed. A line that does claim voxels shares its
+        // length and mean field, while each voxel keeps its own distance from
+        // the line start. A voxel already claimed by an earlier line is kept.
+        if (!mark_passed)
+            proceedThisVox(queueID, line, false, line->length_to_start);
+        else
+        {
+            for (int k = line->start; k <= line->end; k++)
+                proceedVox(line->indices[k], line, true, line->distance[k] + line->length_shift);
+        }
         if (voxelStatus)
             voxelStatus[queueID] |= Status::BaseVoxel;
 
@@ -271,15 +280,18 @@ uint32_t LQPSupervisor::proceedLine(uint32_t queueID, LQPLineResult *line, int _
 }
 
 //-------------------------------------------------------------------------------
-uint32_t LQPSupervisor::proceedThisVox(int queueID, LQPLineResult *line, bool mark_passed)
+uint32_t LQPSupervisor::proceedThisVox(int queueID, LQPLineResult *line, bool mark_passed, double lengthFromStart)
 {
+    if (mark_passed && passed && passed[queueID])
+        return 0;
+
     if (voxelStatus)
         voxelStatus[queueID] |= Status::Processed | Status::Lined | line->closed;
 
     if (physLength)
         physLength[queueID] = line->phys_length;
     if (physLengthToStart)
-        physLengthToStart[queueID] = line->length_to_start;
+        physLengthToStart[queueID] = lengthFromStart;
     if (avField)
         avField[queueID] = line->av_field;
 
@@ -299,15 +311,15 @@ uint32_t LQPSupervisor::proceedThisVox(int queueID, LQPLineResult *line, bool ma
 }
 
 //-------------------------------------------------------------------------------
-uint32_t LQPSupervisor::proceedVox(int queueID, LQPLineResult *line, bool mark_passed)
+uint32_t LQPSupervisor::proceedVox(int queueID, LQPLineResult *line, bool mark_passed, double lengthFromStart)
 {
     if (autoParams)
-        return proceedThisVox(queueID, line, mark_passed);
+        return proceedThisVox(queueID, line, mark_passed, lengthFromStart);
 
     for (int k = 0; k < Nseeds; k++)
     {
         if (globalID[k] == queueID)
-            proceedThisVox(k, line, mark_passed);
+            proceedThisVox(k, line, mark_passed, lengthFromStart);
     }
 
     return 0;

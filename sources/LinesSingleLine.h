@@ -11,6 +11,7 @@ public:
     int code;
     double phys_length;
     double length_to_start;
+    double length_shift;
     double av_field;
     int closed;
     int start, end;
@@ -32,6 +33,7 @@ public:
         code = 0;
         phys_length = 0;
         length_to_start = 0;
+        length_shift = 0;
         av_field = 0;
         closed = 0;
         start = 0;
