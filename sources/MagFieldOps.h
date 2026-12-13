@@ -55,7 +55,8 @@ __declspec(dllexport) uint32_t mfoGetLines(int *N,
     int *_voxelStatus = nullptr, double *_physLength = nullptr, double *physLengthToStart = nullptr, double *_avField = nullptr,
     int *_linesLength = nullptr, int *_codes = nullptr,
     int *_startIdx = nullptr, int *_endIdx = nullptr, int *_apexIdx = nullptr,
-    uint64_t _maxCoordLength = 0, uint64_t *_totalLength = nullptr, double *_coords = nullptr, uint64_t *_linesStart = nullptr, int *_linesIndex = nullptr, int *seedIdx = nullptr, double *times = nullptr);
+    uint64_t _maxCoordLength = 0, uint64_t *_totalLength = nullptr, double *_coords = nullptr, 
+    uint64_t *_linesStart = nullptr, int *_linesIndex = nullptr, int *seedIdx = nullptr, double *times = nullptr);
     
 __declspec(dllexport) uint32_t mfoGetLinesP(int *N,
     double *Bx, double *By, double *Bz,
