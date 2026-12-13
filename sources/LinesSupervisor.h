@@ -98,6 +98,6 @@ private:
 
     //uint32_t proceedThisVox(int queueID, int sClosed, double thisPhysLength, double thisAvField, int apexid, int seedid, int startid, int endid, bool mark_passed);
     //uint32_t proceedVox(int queueID, int sClosed, double thisPhysLength, double thisAvField, int apexid, int seedid, int startid, int endid, bool mark_passed);
-    uint32_t proceedThisVox(int queueID, LQPLineResult *, bool mark_passed);
-    uint32_t proceedVox(int queueID, LQPLineResult *, bool mark_passed);
+    uint32_t proceedThisVox(int queueID, LQPLineResult *, bool mark_passed, double lengthFromStart);
+    uint32_t proceedVox(int queueID, LQPLineResult *, bool mark_passed, double lengthFromStart);
 };

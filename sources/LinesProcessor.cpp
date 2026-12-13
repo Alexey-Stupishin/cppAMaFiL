@@ -201,11 +201,13 @@ uint32_t LQPProcessor::proceedLine(int resLength, int _code)
                 line.closed = sClosed;
                 line.code = _code;
                 line.useful = true;
-                double dmin = line.distance[line.pos_min];
+                // distance[] is stored relative to the apex. length_shift restores
+                // the distance from the line start for each sample.
+                line.length_shift = line.distance[line.pos_min];
                 for (int k = line.start; k <= line.end; k++)
                 {
                     line.indices[k] = cube->getGlobalID(coord + 3 * k);
-                    line.distance[k] -= dmin;
+                    line.distance[k] -= line.length_shift;
                 }
             }
         }
